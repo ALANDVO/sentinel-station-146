@@ -39,9 +39,12 @@ def parse_symbol(symbol: str):
         return None, None, {}
 
     # Check for known suffixes in priority order (.NS first)
+    # Case-insensitive match: compare lowercased symbol end against lowercased suffix
+    symbol_lower = symbol.lower()
     for suffix in _SORTED_SUFFIXES:
-        if symbol.endswith(suffix):
+        if symbol_lower.endswith(suffix.lower()):
             market_code, currency, notes = MARKET_REGISTRY[suffix]
+            # Preserve original case for base symbol
             base = symbol[: -len(suffix)]
             metadata = {"currency": currency, "suffix": suffix, "market": market_code, "notes": notes}
             return market_code, base, metadata
