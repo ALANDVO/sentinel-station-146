@@ -53,6 +53,9 @@ def fetch_daily_bars(symbol: str, period: str = "1d", interval: str = "1d"):
     if market_code == "in":
         result["metadata"]["currency"] = "INR"
         result["metadata"]["exchange"] = "NSE"
+        # NIFTY 50 and SENSEX indices
+        result["metadata"]["nifty_50"] = "^NSEI"
+        result["metadata"]["sensex"] = "^BSESN"
     elif market_code == "jp":
         result["metadata"]["currency"] = "JPY"
         result["metadata"]["exchange"] = "TSE"

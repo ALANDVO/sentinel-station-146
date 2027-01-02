@@ -39,6 +39,10 @@ When parsing symbols, suffixes are checked in the following priority order:
 
 This ensures `.NS` is always matched first, avoiding collisions with other suffixes of the same length.
 
+## Indices / Market Review
+- **NIFTY 50** (`^NSEI`): Broad market index for India, included in cross-asset context
+- **SENSEX** (`^BSESN`): Broad market index for India, included in cross-asset context
+
 ## Unrecognized Symbols
 Symbols without a recognized suffix are treated as unmarked:
 - `parse_symbol("AAPL")` returns `(None, "AAPL", {})`
