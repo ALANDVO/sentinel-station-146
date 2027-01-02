@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.2.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -15,7 +19,12 @@ Partial code published for continued development. Known issues: STATUS.md.
 ## [Unreleased]
 
 ### Added
-- Initial market code recognition support for .NS (India NSE), .T/.JP (Japan), .KR/.KS (Korea) suffixes
+- NIFTY 50 (`^NSEI`) and SENSEX (`^BSESN`) index support via yfinance
+- `src/fetchers/yfinance_fetcher.py` attaches `nifty_50` and `sensex` metadata for .NS symbols
+- `docs/market-support.md` documents India NSE index coverage
+
+### Modified
+- Repository bootstrap from empty checkout
 - `src/services/market_symbol_utils.py` with `parse_symbol()`, `is_ns_symbol()`, `is_jp_symbol()`, `is_kr_symbol()`
 - `src/services/stock_code_utils.py` with code normalization and validation
 - `src/core/trading_calendar.py` with India NSE trading session (9:15-15:30 IST, Asia/Kolkata)
